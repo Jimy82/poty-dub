@@ -98,3 +98,10 @@ El texto biográfico es una síntesis de la descripción y el catálogo público
 ## Comprobación opcional
 
 Si tienes Node.js 18 o posterior, ejecuta `node tools/validate.mjs` desde la carpeta del proyecto para verificar los datos, los enlaces, los recursos locales y la sintaxis de JavaScript. No es un requisito para abrir ni publicar la web.
+
+## Identidad visual Poty Dub (segunda versión)
+
+- El logotipo original facilitado por Ignacio está en `assets/poty-logo.webp`, sin reconstrucción ni rediseño.
+- La textura industrial original de esta web está en `assets/print-grain.webp`.
+- Las tipografías Barlow Condensed, DM Mono y Space Grotesk están alojadas localmente junto a sus licencias SIL Open Font License en `assets/fonts/`.
+- Los datos editables de la web siguen en `portfolio-data.js`; un cambio de diseño no obliga a modificar el catálogo.

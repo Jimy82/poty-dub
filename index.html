@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9e9df">
+  <meta name="theme-color" content="#0b0c0b">
   <meta name="description" content="Poty Dub · Dubmaker / Selektah de Zaragoza. Música, lanzamientos y contacto.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Poty Dub">
   <meta property="og:description" content="Music, releases & contact. Zaragoza.">
   <title>Poty Dub — Music</title>
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preload" href="assets/soundsystem.webp" as="image">
+  <link rel="icon" type="image/webp" href="assets/poty-logo.webp">
+  <link rel="preload" href="assets/poty-logo.webp" as="image">
+  <link rel="preload" href="assets/fonts/barlow-condensed-bold-italic.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="portfolio-data.js"></script>
   <script defer src="app.js"></script>
@@ -19,7 +20,7 @@
   <a class="skip" href="#main" data-text="skip">Saltar al contenido</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="mini-logo" href="#top" id="brand" aria-label="Poty Dub">PD<span>.</span></a>
+      <a class="mini-logo" href="#top" id="brand" aria-label="Poty Dub"><img src="assets/poty-logo.webp" alt="" width="1080" height="1080"><span class="sr-only">Poty Dub</span></a>
       <nav id="nav" aria-label="Navegación">
         <a href="#music" data-text="music">Música</a>
         <a href="#about" data-text="about">Sobre mí</a>
@@ -37,7 +38,7 @@
     <section class="hero shell" id="top" aria-labelledby="hero-title">
       <div class="hero-left">
         <div class="hero-location"><span class="location-dot"></span><span id="hero-location">Zaragoza, España</span></div>
-        <h1 id="hero-title" aria-label="Poty Dub"><span id="name-first">POTY</span><span id="name-last">DUB<b>.</b></span></h1>
+        <h1 id="hero-title" aria-label="Poty Dub"><span id="name-first" class="sr-only">POTY</span><img class="hero-logo" src="assets/poty-logo.webp" alt="" width="1080" height="1080" fetchpriority="high"><span id="name-last">DUB<b>.</b></span></h1>
         <div class="hero-bottom">
           <div class="hero-social" id="hero-social"></div>
           <a class="hero-cta" href="#music"><span data-text="explore">Descubrir música</span><span aria-hidden="true">↓</span></a>
@@ -113,7 +114,7 @@
   </main>
   <footer class="footer">
     <div class="shell footer-inner">
-      <a class="mini-logo" href="#top" aria-label="Poty Dub">PD<span>.</span></a>
+      <a class="mini-logo" href="#top" aria-label="Poty Dub"><img src="assets/poty-logo.webp" alt="" width="1080" height="1080" loading="lazy"><span class="sr-only">Poty Dub</span></a>
       <div class="footer-social" id="footer-social"></div>
       <small id="copyright"></small>
     </div>
