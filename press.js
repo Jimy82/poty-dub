@@ -3,8 +3,8 @@
   const c=window.PORTFOLIO;if(!c?.artist)return;
   const $=id=>document.getElementById(id);
   const langs={
-    es:{back:"Volver a la web",print:"Imprimir / Guardar PDF",bio:"Biografía",releases:"Lanzamientos",tracks:"Música",mentions:"Prensa",contact:"Contacto y enlaces",trackCount:"temas en SoundCloud",label:"Sello",date:"Publicación",duration:"Duración"},
-    en:{back:"Back to website",print:"Print / Save PDF",bio:"Biography",releases:"Releases",tracks:"Music",mentions:"Press",contact:"Contact & links",trackCount:"tracks on SoundCloud",label:"Label",date:"Release",duration:"Duration"}
+    es:{back:"Volver a la web",print:"Imprimir / Guardar PDF",bio:"Biografía",releases:"Lanzamientos",tracks:"Música",live:"Directos",mentions:"Prensa",contact:"Contacto y enlaces",trackCount:"temas en SoundCloud",label:"Sello",date:"Publicación",duration:"Duración"},
+    en:{back:"Back to website",print:"Print / Save PDF",bio:"Biography",releases:"Releases",tracks:"Music",live:"Live",mentions:"Press",contact:"Contact & links",trackCount:"tracks on SoundCloud",label:"Label",date:"Release",duration:"Duration"}
   };
   let lang=new URLSearchParams(location.search).get("lang")==="en"?"en":"es";
   const local=v=>typeof v==="string"?v:v?.[lang]??v?.es??v?.en??"";
@@ -29,6 +29,12 @@
     $("release-section").hidden=!((c.releases??[]).length);
     $("tracks-heading").textContent=t.tracks;$("track-info").textContent=(c.tracks??[]).length+" "+t.trackCount;
     const tracks=$("track-list");tracks.replaceChildren();for(const x of c.tracks??[]){const p=node("p",x.title+" · "+x.genre);tracks.append(p)}$("track-section").hidden=!((c.tracks??[]).length);
+    $("live-heading").textContent=t.live;
+    const live=$("live-list");live.replaceChildren();
+    for(const e of (c.events??[]).slice().sort((a,b)=>b.date.localeCompare(a.date))){
+      const p=node("p","");p.append(node("strong",e.title+" — "),document.createTextNode([fmt(e.date),e.venue,e.city,e.lineup].filter(Boolean).join(" · ")+" "));if(e.url)addLink(p,lang==="en"?"Reference":"Referencia",e.url);live.append(p);
+    }
+    $("live-section").hidden=!(c.events??[]).length;
     $("mention-heading").textContent=t.mentions;
     const mentions=$("mention-list");mentions.replaceChildren();for(const m of c.press??[]){const p=document.createElement("p");p.append(node("strong",m.name+" — "),document.createTextNode(local(m.text)+" "));addLink(p,lang==="en"?"Reference":"Referencia",m.url);mentions.append(p)}$("mention-section").hidden=!((c.press??[]).length);
     $("contact-heading").textContent=t.contact;

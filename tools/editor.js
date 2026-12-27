@@ -3,11 +3,12 @@
   const $=id=>document.getElementById(id);
   if(!window.PORTFOLIO?.artist){$("status").textContent="No se ha podido cargar portfolio-data.js.";return}
   let content=structuredClone(window.PORTFOLIO);
-  const lists=["social","releases","tracks","press","photos"];
+  const lists=["social","releases","tracks","events","press","photos"];
   const defaults={
     social:()=>({name:"",url:""}),
-    releases:()=>({title:"",label:"",collection:"",date:"",duration:"",image:"",imageAlt:"",featured:false,links:[]}),
+    releases:()=>({title:"",label:"",collection:"",date:"",duration:"",image:"",imageAlt:"",featured:false,editorialImage:"",links:[]}),
     tracks:()=>({title:"",genre:"Dub",url:""}),
+    events:()=>({title:"",date:"",venue:"",city:"",lineup:"",image:"",imageAlt:{es:"",en:""},url:"",ticketsUrl:""}),
     press:()=>({name:"",text:{es:"",en:""},url:""}),
     photos:()=>({src:"",alt:{es:"",en:""},caption:{es:"",en:""}})
   };
@@ -36,15 +37,17 @@
       bind(a,"heroImage","Imagen de portada",{wide:true,placeholder:"assets/photos/ignacio.jpg"}),
       ...langFields(a,"heroAlt","Texto alternativo"),...langFields(a,"heroCredit","Crédito de la imagen"),
       bind(a,"email","Correo de contacto",{type:"email"}),bind(a,"copyrightYear","Año del copyright"));
+    const radio=make("label","","wide check"),toggle=document.createElement("input");toggle.type="checkbox";toggle.checked=a.showRadioArchive!==false;toggle.addEventListener("change",()=>a.showRadioArchive=toggle.checked);radio.append(toggle,document.createTextNode("Mostrar el enlace discreto al archivo de Cuarta Frekuenzia"));box.append(radio);
   }
   function cardFields(type,obj){
     if(type==="social")return [bind(obj,"name","Plataforma"),bind(obj,"url","Enlace",{type:"url"})];
     if(type==="tracks")return [bind(obj,"title","Título"),bind(obj,"genre","Género"),bind(obj,"url","Enlace",{wide:true,type:"url"})];
     if(type==="releases"){
       const check=make("label","","wide check"),cb=document.createElement("input");cb.type="checkbox";cb.checked=!!obj.featured;cb.addEventListener("change",()=>obj.featured=cb.checked);check.append(cb,document.createTextNode("Destacar en la portada"));
-      return [bind(obj,"title","Título"),bind(obj,"label","Sello"),bind(obj,"collection","Recopilatorio o álbum",{wide:true}),bind(obj,"date","Fecha",{type:"date"}),bind(obj,"duration","Duración"),bind(obj,"image","Portada autorizada",{wide:true,placeholder:"assets/photos/cover.jpg"}),bind(obj,"imageAlt","Descripción de la portada",{wide:true}),
+      return [bind(obj,"title","Título"),bind(obj,"label","Sello"),bind(obj,"collection","Recopilatorio o álbum",{wide:true}),bind(obj,"date","Fecha",{type:"date"}),bind(obj,"duration","Duración"),bind(obj,"image","Portada autorizada",{wide:true,placeholder:"assets/photos/cover.jpg"}),bind(obj,"imageAlt","Descripción de la portada",{wide:true}),bind(obj,"editorialImage","Ilustración editorial opcional (no portada oficial)",{wide:true,placeholder:"assets/pirate-ship-art.webp"}),
         field("Enlaces (una línea por plataforma: Spotify | https://...)",()=> (obj.links??[]).map(x=>x.name+" | "+x.url).join("\n"),v=>obj.links=v.split("\n").filter(x=>x.trim()).map(line=>{const [name,...url]=line.split("|");return {name:name.trim(),url:url.join("|").trim()}}),{type:"textarea",wide:true}),check];
     }
+    if(type==="events")return [bind(obj,"title","Nombre de la sesión"),bind(obj,"date","Fecha",{type:"date"}),bind(obj,"venue","Sala o festival"),bind(obj,"city","Ciudad"),bind(obj,"lineup","Artistas en el cartel",{wide:true}),bind(obj,"image","Foto o cartel autorizado",{wide:true,placeholder:"assets/photos/cartel.jpg"}),...langFields(obj,"imageAlt","Texto alternativo"),bind(obj,"url","Enlace a la ficha o referencia",{type:"url",wide:true}),bind(obj,"ticketsUrl","Enlace a entradas (si procede)",{type:"url",wide:true})];
     if(type==="press")return [bind(obj,"name","Medio o publicación"),bind(obj,"url","Enlace",{type:"url"}),...langFields(obj,"text","Descripción",{type:"textarea",wide:true})];
     return [bind(obj,"src","Ruta de la imagen",{wide:true,placeholder:"assets/photos/ignacio.jpg"}),...langFields(obj,"alt","Texto alternativo"),...langFields(obj,"caption","Pie de foto")];
   }
@@ -81,11 +84,17 @@
     for(const [i,r] of c.releases.entries()){
       if(!r?.title?.trim())errors.push("Lanzamiento "+(i+1)+": falta título.");
       if(r?.date&&!/^\d{4}-\d{2}-\d{2}$/.test(r.date))errors.push("Lanzamiento "+(i+1)+": fecha no válida.");
+      if(!checkImage(r?.editorialImage))errors.push("Lanzamiento "+(i+1)+": ruta de ilustración no válida.");
       if(!checkImage(r?.image))errors.push("Lanzamiento "+(i+1)+": ruta de portada no válida.");
       if(!Array.isArray(r?.links))errors.push("Lanzamiento "+(i+1)+": no tiene lista de enlaces.");
       else for(const l of r.links)if(!l?.name?.trim()||!checkUrl(l?.url))errors.push("Lanzamiento "+(i+1)+": enlace no válido.");
     }
     for(const [i,x] of c.tracks.entries())if(!x?.title?.trim()||!x?.genre?.trim()||!checkUrl(x?.url))errors.push("Tema "+(i+1)+": título, género o URL no válidos.");
+    for(const [i,e] of c.events.entries()){
+      if(!e?.title?.trim()||!e?.venue?.trim()||!e?.city?.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")||Number.isNaN(Date.parse(e.date))||new Date(e.date+"T00:00:00Z").toISOString().slice(0,10)!==e.date)errors.push("Actuación "+(i+1)+": título, fecha, sala y ciudad son obligatorios.");
+      if(!checkImage(e?.image))errors.push("Actuación "+(i+1)+": imagen no válida.");
+      for(const link of [e?.url,e?.ticketsUrl])if(link&&!checkUrl(link))errors.push("Actuación "+(i+1)+": enlace no válido.");
+    }
     for(const [i,x] of c.press.entries())if(!x?.name?.trim()||!checkUrl(x?.url))errors.push("Mención "+(i+1)+": nombre o URL no válidos.");
     for(const [i,x] of c.photos.entries())if(!x?.src||!checkImage(x.src))errors.push("Foto "+(i+1)+": ruta no válida.");
     return errors;
@@ -105,6 +114,7 @@
       const data=await f.text();const prefix=/window\.PORTFOLIO\s*=\s*/;
       let raw=data.trim();if(prefix.test(raw))raw=raw.slice(raw.search(prefix)).replace(prefix,"").trim().replace(/;\s*$/,"");
       const next=JSON.parse(raw);
+      if(next&&typeof next==="object"&&!Object.hasOwn(next,"events"))next.events=[];
       const errs=validate(next);if(errs.length)throw Error(errs.join("\n"));
       content=next;render();$("status").textContent="Datos importados. Los cambios son locales hasta que exportes y reemplaces el archivo.";
     }catch(error){$("status").textContent="No se ha importado el archivo. "+error.message}

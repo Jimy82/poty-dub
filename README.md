@@ -40,7 +40,7 @@ Antes crea el repositorio vacío en GitHub. Si ya tiene historial, clónalo y co
 
 ## Actualizar música y contenido
 
-El archivo `portfolio-data.js` contiene todo lo que cambia con el tiempo: artista, biografía en dos idiomas, imagen, redes, lanzamientos, canciones, prensa y galería.
+El archivo `portfolio-data.js` contiene todo lo que cambia con el tiempo: artista, biografía en dos idiomas, imagen, redes, lanzamientos, canciones, directos, prensa y galería.
 
 Opción sin editar código:
 
@@ -64,11 +64,22 @@ Pon los archivos autorizados de Ignacio en `assets/photos/` (preferiblemente JPE
 
 Si no hay elementos en la galería, la sección y su enlace de navegación se ocultan automáticamente. Si no hay portada de un lanzamiento, se muestra su título como diseño editorial, no una portada oficial.
 
-No se han incluido fotos ficticias de Ignacio ni carátulas discográficas no facilitadas. La fotografía de sound system es una imagen editorial generada originalmente para el portfolio y puede sustituirse en cualquier momento.
+No se han incluido fotos ficticias de Ignacio ni carátulas discográficas no facilitadas. Las imágenes del sound system y del barco son creaciones editoriales para el portfolio, no fotografías de los equipos de Ignacio ni una portada oficial. Se pueden sustituir en cualquier momento por material autorizado.
+
+## Directos y agenda
+En el editor abre **Directos y agenda**. Añade el nombre de la sesión, la fecha, la sala, la ciudad y los artistas del cartel. Si quieres, añade un enlace a la ficha de la actuación, otro a las entradas y una foto o cartel autorizado. Las fechas futuras aparecen en Próximas fechas y las fechas pasadas en Archivo de actuaciones. La sección y su enlace en el menú se ocultan si no hay actuaciones. La sesión Junglist Revels del 5 de enero de 2024 en Bembé Club fue confirmada.
+
+## Archivo de Cuarta Frekuenzia
+
+- El portfolio conserva su identidad artística. Bajo «Sobre mí» aparece un único enlace secundario a `radio.html`; no se modifica la biografía ni la ficha de prensa.
+- En `tools/editor.html`, dentro de Artista, desmarca «Mostrar el enlace discreto al archivo de Cuarta Frekuenzia», exporta y reemplaza los datos si prefieres separarlos. Esto oculta el enlace, pero la página de archivo continúa accesible si sigue publicada.
+- `radio.html` contiene una página autónoma con los 22 episodios publicados en iVoox entre 26/06/2017 y 23/09/2020. Permite buscar por episodio, artista o estilo y cambiar el orden. `radio-data.js` contiene los títulos, duraciones, referencias de iVoox y datos descriptivos; se puede ampliar editando esa lista.
+- El archivo enlaza a iVoox; no copia ni aloja las grabaciones. Fuente: https://www.ivoox.com/en/podcast-cuarta-frekuenzia_sq_f1426200_1.html
+- Para publicar el archivo independientemente: copia `radio.html`, `radio.css`, `radio.js`, `radio-data.js` y la carpeta `assets/fonts/` (incluidas las licencias), además de `assets/print-grain.webp`, a otro repositorio. Renombra `radio.html` a `index.html`. Elimina el enlace de vuelta al portfolio en el HTML (o cámbialo por la URL pública del portfolio). Después activa GitHub Pages en la rama principal como en este repositorio.
 
 ## Ficha de prensa
 
-`press.html` utiliza la misma información de `portfolio-data.js`. Elige ES o EN y usa el botón Imprimir / Guardar PDF del navegador para obtener la ficha. Las fotografías añadidas a la galería pueden aparecer en el documento.
+`press.html` utiliza la misma información de `portfolio-data.js`. Elige ES o EN y usa el botón Imprimir / Guardar PDF del navegador para obtener la ficha. Las fotografías añadidas a la galería pueden aparecer en el documento, junto con los directos registrados. El logotipo original también se puede descargar desde la sección Prensa.
 
 ## Estructura
 
@@ -89,7 +100,7 @@ tools/editor.js        Lógica del editor
 
 - SoundCloud: https://soundcloud.com/potydubs
 - Catálogo público de 18 temas: https://soundcloud.com/potydubs/tracks
-- Lanzamiento: Pirate Ship, Compilation #01 – Liberté (Nomadub Records, 08/12/2026, 3:25), enlace facilitado por Jaime: https://open.spotify.com/track/7zDMnyAjZWziV4otnnEmrB
+- Lanzamiento: Pirate Ship, Compilation #01 – Liberté (Nomadub Records, 08/12/2026, 3:25), enlace facilitado: https://open.spotify.com/track/7zDMnyAjZWziV4otnnEmrB
 - Bandcamp y correo de contacto: publicados por el artista en su perfil de SoundCloud. Bandcamp enlazado desde allí: https://potydubs.bandcamp.com/track/tortoise
 - Pigpen Radio: el listado consultado en diciembre de 2026 incluía Pirate Ship. Es una página dinámica, por lo que su historial reciente puede variar: https://onlineradiobox.com/uk/pigpen/playlist/4
 
@@ -99,9 +110,14 @@ El texto biográfico es una síntesis de la descripción y el catálogo público
 
 Si tienes Node.js 18 o posterior, ejecuta `node tools/validate.mjs` desde la carpeta del proyecto para verificar los datos, los enlaces, los recursos locales y la sintaxis de JavaScript. No es un requisito para abrir ni publicar la web.
 
-## Identidad visual Poty Dub (segunda versión)
+## Identidad visual Poty Dub
 
 - El logotipo original facilitado por Ignacio está en `assets/poty-logo.webp`, sin reconstrucción ni rediseño.
 - La textura industrial original de esta web está en `assets/print-grain.webp`.
 - Las tipografías Barlow Condensed, DM Mono y Space Grotesk están alojadas localmente junto a sus licencias SIL Open Font License en `assets/fonts/`.
 - Los datos editables de la web siguen en `portfolio-data.js`; un cambio de diseño no obliga a modificar el catálogo.
+
+- La portada combina el nombre tipográfico y el logotipo original sobre una imagen ambiental. Al sustituir la imagen principal por una fotografía propia mediante el editor, la web desactiva automáticamente la superposición del logotipo para no ocultar la foto.
+
+- La imagen de portada propia de un lanzamiento tiene preferencia sobre la ilustración editorial. El editor permite mantener ambas por separado.
+- La web enlaza a las plataformas oficiales de música sin reproducir audio automáticamente.

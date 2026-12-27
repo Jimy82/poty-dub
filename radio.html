@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141916">
+  <meta name="description" content="Cuarta Frekuenzia: archivo del programa de radio underground de Zaragoza, publicado entre 2017 y 2020.">
+  <title>Cuarta Frekuenzia — Archivo de radio</title>
+  <link rel="stylesheet" href="radio.css">
+  <script defer src="radio-data.js"></script>
+  <script defer src="radio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#archive" data-i18n="skip">Saltar a los episodios</a>
+  <header class="radio-header shell">
+    <a class="return-link" id="back" href="index.html#about"><span aria-hidden="true">←</span> <span data-i18n="back">Volver a Poty Dub</span></a>
+    <div class="lang" aria-label="Idioma / Language">
+      <button type="button" class="selected" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <main>
+    <section class="radio-hero shell" aria-labelledby="radio-title">
+      <div class="hero-copy">
+        <p class="radio-location">Zaragoza · 2017—2020</p>
+        <h1 id="radio-title">CUARTA<br>FREKUENZIA<span>.</span></h1>
+        <p class="intro" data-i18n="intro">Archivo de un programa de radio autogestionado dedicado a la música underground en vinilo, con entrevistas, cine, humor, noticias y sesiones.</p>
+        <a class="platform-link" href="https://www.ivoox.com/en/podcast-cuarta-frekuenzia_sq_f1426200_1.html" target="_blank" rel="noopener noreferrer"><span data-i18n="source">Ver el programa en iVoox</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="record-art" aria-hidden="true"><div class="record"><div class="record-label"></div></div></div>
+    </section>
+    <section class="radio-archive shell" id="archive" aria-labelledby="archive-title">
+      <div class="archive-heading">
+        <div><h2 id="archive-title" data-i18n="archive">Episodios</h2><p class="totals" id="totals"></p></div>
+        <div class="archive-tools" id="archive-tools" hidden>
+          <label><span data-i18n="search">Buscar</span><input id="query" type="search" placeholder="Episodio, artista, estilo…" autocomplete="off"></label>
+          <label><span data-i18n="order">Orden</span><select id="sort"><option value="desc" data-i18n="newest">Más recientes</option><option value="asc" data-i18n="oldest">Más antiguos</option></select></label>
+        </div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <ol class="episode-list" id="episode-list"></ol>
+      <noscript><p>El archivo de los 22 programas está disponible en <a href="https://www.ivoox.com/en/podcast-cuarta-frekuenzia_sq_f1426200_1.html">iVoox</a>.</p></noscript>
+    </section>
+  </main>
+  <footer class="radio-footer shell">
+    <span>CUARTA FREKUENZIA · 2017—2020</span>
+    <p data-i18n="note">Archivo de enlaces. Las grabaciones se escuchan en la plataforma de origen.</p>
+    <a href="https://www.ivoox.com/en/podcast-cuarta-frekuenzia_sq_f1426200_1.html" target="_blank" rel="noopener noreferrer">iVoox ↗</a>
+  </footer>
+</body>
+</html>

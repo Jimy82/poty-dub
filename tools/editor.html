@@ -6,15 +6,15 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Editor de contenidos · Poty Dub</title>
   <style>
-    :root{--paper:#f4f3ec;--ink:#181b15;--accent:#d8f340;--line:#c5c6b9}
+    :root{--paper:#f4f3ec;--ink:#181b15;--accent:#ffd326;--line:#c5c6b9}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}a{color:inherit}button,input,textarea{font:inherit}button{cursor:pointer}
     header{background:var(--ink);color:#fff;padding:24px 0}main,.header-inner{width:min(980px,calc(100% - 32px));margin:auto}.header-inner{display:flex;justify-content:space-between;align-items:center;gap:12px}
     h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.05;letter-spacing:-.06em;margin:0}header a{font-size:.85rem;color:var(--accent)}
-    main{padding:26px 0 45px}.intro{background:#e8e9da;padding:17px;border-left:5px solid #738b00;margin-bottom:20px}
+    main{padding:26px 0 45px}.intro{background:#e8e9da;padding:17px;border-left:5px solid #007b80;margin-bottom:20px}
     .editor-actions{position:sticky;top:0;background:var(--paper);z-index:5;display:flex;flex-wrap:wrap;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-    .primary{background:var(--accent);border:1px solid #aebf32;padding:10px 14px;font-weight:800;border-radius:4px}.secondary,.danger{background:white;border:1px solid var(--line);padding:8px 12px;border-radius:4px;font-weight:700;font-size:.86rem}.danger{color:#a62315}
-    .secondary:hover,.danger:hover{background:#e8e9da}.primary:hover{background:#eaff7b}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #738b00;outline-offset:2px}
-    #status{min-height:1.5em;margin:8px 0;color:#3b4d00;font-weight:700;white-space:pre-line}.section{border-bottom:1px solid var(--line);padding:18px 0}.section h2{font-size:1.4rem;margin:0 0 12px}.section-title{display:flex;justify-content:space-between;gap:12px;align-items:center}.section-title p{color:#555;margin:0}
+    .primary{background:var(--accent);border:1px solid #c39d00;padding:10px 14px;font-weight:800;border-radius:4px}.secondary,.danger{background:white;border:1px solid var(--line);padding:8px 12px;border-radius:4px;font-weight:700;font-size:.86rem}.danger{color:#a62315}
+    .secondary:hover,.danger:hover{background:#e8e9da}.primary:hover{background:#ffe77c}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #007b80;outline-offset:2px}
+    #status{min-height:1.5em;margin:8px 0;color:#005c62;font-weight:700;white-space:pre-line}.section{border-bottom:1px solid var(--line);padding:18px 0}.section h2{font-size:1.4rem;margin:0 0 12px}.section-title{display:flex;justify-content:space-between;gap:12px;align-items:center}.section-title p{color:#555;margin:0}
     label{display:grid;gap:5px;font-weight:700;font-size:.84rem;margin:0;min-width:0}input:not([type=checkbox]),textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #bcbdaf;border-radius:3px;background:white;color:var(--ink);font-size:.96rem;font-weight:400}textarea{min-height:82px;resize:vertical}
     .fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields .wide{grid-column:1/-1}.section details{background:white;border:1px solid var(--line);margin:7px 0;border-radius:4px}.section summary{padding:11px 14px;font-weight:750;cursor:pointer}.card-body{padding:0 14px 14px}.row-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
     .check{display:flex;align-items:center;gap:8px}.check input{width:18px;height:18px}.hint{font-size:.86rem;color:#666;margin:7px 0 12px}.empty{color:#666;font-size:.9rem}.file-btn{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:4px;font-size:.86rem;font-weight:700;cursor:pointer}.file-btn input{max-width:200px;font-size:.76rem}
@@ -36,6 +36,7 @@
     <section class="section"><div class="section-title"><h2>Enlaces y redes</h2><button class="secondary" data-add="social">Añadir enlace</button></div><div id="social"></div></section>
     <section class="section"><div class="section-title"><h2>Lanzamientos</h2><button class="secondary" data-add="releases">Añadir lanzamiento</button></div><p class="hint">Usa una portada autorizada en la carpeta assets. Si no hay portada, se muestra un diseño tipográfico.</p><div id="releases"></div></section>
     <section class="section"><div class="section-title"><h2>Catálogo de SoundCloud</h2><button class="secondary" data-add="tracks">Añadir tema</button></div><div id="tracks"></div></section>
+    <section class="section"><div class="section-title"><h2>Directos y agenda</h2><button class="secondary" data-add="events">Añadir actuación</button></div><p class="hint">Las fechas futuras aparecen automáticamente como próximas actuaciones y las pasadas en el archivo. Añade solo actuaciones confirmadas y fotos o carteles autorizados.</p><div id="events"></div></section>
     <section class="section"><div class="section-title"><h2>Prensa y menciones</h2><button class="secondary" data-add="press">Añadir mención</button></div><div id="press"></div></section>
     <section class="section"><div class="section-title"><h2>Galería de fotos</h2><button class="secondary" data-add="photos">Añadir foto</button></div><p class="hint">Copia antes las fotos a assets/photos. Ejemplo: assets/photos/ignacio-01.jpg. La galería solo aparece en la web cuando tiene fotos.</p><div id="photos"></div></section>
   </main>
