@@ -1,4 +1,4 @@
-/* EDITA ESTE ARCHIVO PARA ACTUALIZAR LA WEB. No requiere instalar nada.
+﻿/* EDITA ESTE ARCHIVO PARA ACTUALIZAR LA WEB. No requiere instalar nada.
    También puedes abrir tools/editor.html y exportar una nueva copia.
    Conserva las comillas y las comas del formato JSON. */
 window.PORTFOLIO = {
@@ -13,7 +13,7 @@ window.PORTFOLIO = {
     },
     "heroImage": "assets/soundsystem.webp",
     "heroAlt": { "es": "Altavoz de sound system en iluminación ámbar", "en": "Sound system speaker in amber light" },
-    "heroCredit": { "es": "Imagen editorial", "en": "Editorial image" },
+    "heroCredit": { "es": "", "en": "" },
     "email": "potydubs@gmail.com",
     "copyrightYear": "2026"
   },
@@ -66,3 +66,4 @@ window.PORTFOLIO = {
   ],
   "photos": []
 };
+
