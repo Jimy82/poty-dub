@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poty Dub — Press Kit</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="press.css">
+  <script defer src="portfolio-data.js"></script>
+  <script defer src="press.js"></script>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" id="back">Volver a la web</a>
+    <div><button id="es" type="button" aria-pressed="true">ES</button><button id="en" type="button" aria-pressed="false">EN</button><button id="print" type="button">Imprimir / Guardar PDF</button></div>
+  </div>
+  <main class="sheet">
+    <header class="sheet-top"><div><p>PRESS KIT</p><h1 id="artist-name">Poty Dub<span>.</span></h1><p id="artist-location"></p><strong id="artist-role"></strong></div><img id="artist-photo" alt="" hidden></header>
+    <section><h2 id="bio-heading">Biografía</h2><p id="artist-bio"></p></section>
+    <section id="release-section"><h2 id="release-heading">Lanzamientos</h2><div id="release-info"></div></section>
+    <section id="track-section"><h2 id="tracks-heading">Música</h2><p id="track-info"></p><div id="track-list"></div></section>
+    <section id="mention-section"><h2 id="mention-heading">Prensa</h2><div id="mention-list"></div></section>
+    <section><h2 id="contact-heading">Contacto y enlaces</h2><div id="links"></div></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e9df">
+  <meta name="description" content="Poty Dub · Dubmaker / Selektah de Zaragoza. Música, lanzamientos y contacto.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Poty Dub">
+  <meta property="og:description" content="Music, releases & contact. Zaragoza.">
+  <title>Poty Dub — Music</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/soundsystem.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="portfolio-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-text="skip">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="mini-logo" href="#top" id="brand" aria-label="Poty Dub">PD<span>.</span></a>
+      <nav id="nav" aria-label="Navegación">
+        <a href="#music" data-text="music">Música</a>
+        <a href="#about" data-text="about">Sobre mí</a>
+        <a href="#press" data-text="press">Prensa</a>
+        <a href="#gallery" id="gallery-nav" data-text="gallery" hidden>Fotos</a>
+        <a href="#contact" id="contact-nav" data-text="contact">Contacto</a>
+      </nav>
+      <div class="language" aria-label="Idioma / Language">
+        <button type="button" class="selected" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <div class="hero-location"><span class="location-dot"></span><span id="hero-location">Zaragoza, España</span></div>
+        <h1 id="hero-title" aria-label="Poty Dub"><span id="name-first">POTY</span><span id="name-last">DUB<b>.</b></span></h1>
+        <div class="hero-bottom">
+          <div class="hero-social" id="hero-social"></div>
+          <a class="hero-cta" href="#music"><span data-text="explore">Descubrir música</span><span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div id="hero-picture"></div>
+        <div class="image-stamp" id="hero-feature"></div>
+        <span class="photo-credit" id="hero-credit"></span>
+      </div>
+    </section>
+    <section class="release-section shell" id="music" aria-labelledby="release-heading">
+      <div class="section-head">
+        <h2 id="release-heading" data-text="releases">Lanzamientos</h2>
+      </div>
+      <div id="release-list" class="release-list"></div>
+    </section>
+
+    <section class="catalogue shell" id="catalogue" aria-labelledby="catalogue-heading">
+      <div class="section-head catalogue-head">
+        <div>
+          <h2 id="catalogue-heading" data-text="catalogue">Catálogo</h2>
+          <p id="catalogue-count" class="section-subtitle"></p>
+        </div>
+        <a id="catalogue-link" class="text-link" href="https://soundcloud.com/potydubs" target="_blank" rel="noopener noreferrer"><span data-text="fullProfile">Perfil en SoundCloud</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="filter-row">
+        <div class="filters" id="genre-filters" aria-label="Género"></div>
+        <label class="search-wrap"><span aria-hidden="true" class="search-icon"></span><input id="track-search" type="search" placeholder="Buscar canción" autocomplete="off" aria-label="Buscar canción"></label>
+      </div>
+      <div id="track-list" class="track-list" aria-live="polite"></div>
+      <div class="more-row"><button type="button" id="show-more" class="outline-button" hidden></button></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="shell about-inner">
+        <div class="about-heading">
+          <h2 id="about-heading" data-text="about">Sobre mí</h2>
+          <div class="about-name" id="about-name">Poty Dub<span>.</span></div>
+        </div>
+        <div class="about-copy">
+          <p class="role" id="role"></p>
+          <p class="bio" id="bio"></p>
+          <div id="about-tags" class="about-tags"></div>
+        </div>
+      </div>
+    </section>
+    <section class="gallery shell" id="gallery" hidden>
+      <div class="section-head"><h2 data-text="gallery">Fotos</h2></div>
+      <div id="gallery-list" class="gallery-grid"></div>
+    </section>
+    <section class="press shell" id="press">
+      <div class="section-head"><h2 data-text="press">Prensa</h2></div>
+      <div class="press-grid">
+        <div class="press-feature">
+          <span class="press-label">EPK</span>
+          <h3 data-text="pressKitTitle">Ficha de prensa</h3>
+          <p data-text="pressKitDescription">Biografía, catálogo y contacto, en un formato preparado para medios y sellos.</p>
+          <a class="button dark-button" id="press-link" href="press.html" data-text="openPress">Abrir ficha de prensa</a>
+        </div>
+        <div id="press-mentions" class="press-mentions"></div>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="shell contact-inner">
+        <div>
+          <h2 data-text="contact">Contacto</h2>
+          <p data-text="contactDesc">Para colaboraciones, medios y contrataciones.</p>
+        </div>
+        <a class="contact-email" id="email-link"></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="mini-logo" href="#top" aria-label="Poty Dub">PD<span>.</span></a>
+      <div class="footer-social" id="footer-social"></div>
+      <small id="copyright"></small>
+    </div>
+  </footer>
+  <noscript><div class="noscript">Activa JavaScript para consultar el catálogo. <a href="https://soundcloud.com/potydubs">SoundCloud de Poty Dub</a>.</div></noscript>
+</body>
+</html>
